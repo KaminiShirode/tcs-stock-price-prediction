@@ -1,64 +1,45 @@
-# TCS Stock Price Predictor — ML Regression on NSE Data
+# TCS Stock Price Prediction
+Predicting next-day closing price of TCS stock using Machine Learning.
+Built this to practice real-world ML regression on financial data.
 
-Machine Learning project to predict next-day closing price of TCS
-(Tata Consultancy Services) stock using 5 years of historical data
-fetched live via Yahoo Finance API.
+# What this does
+Takes 5 years of TCS historical data from NSE and predicts what the
+closing price will be the next day. Data is fetched automatically via
+yfinance — no manual download needed.
 
-## Results
-- R² Score : 0.94 (94% variance explained)
-- RMSE     : ~₹45  (update with your actual value)
-- MAE      : ~₹30  (update with your actual value)
-- Algorithm: Random Forest Regressor (200 estimators)
+# Results
+R² Score : 0.93 (model explains 93% of price variance)
+RMSE     : ₹43.04 (average prediction error per day)
+MAE      : ₹31.52
+Algorithm: Random Forest Regressor
 
-## What This Project Covers
-- Fetching real-time stock data using yfinance API (no manual download)
-- Exploratory Data Analysis (EDA) and descriptive statistics
-- Feature Engineering: Moving Averages (MA20, MA50), RSI,
-  Volatility, Lag features, Daily Returns, Price Range
-- Time-based train/test split to avoid data leakage
-- ML Regression model training and evaluation (RMSE, MAE, R²)
-- Visualization: price trends, actual vs predicted,
-  feature importance, correlation heatmap
-
-## Tech Stack
+# Tech Stack used
 Python, Scikit-learn, yfinance, pandas, NumPy, Matplotlib, Seaborn
 
-## Project Structure
-```
-tcs-stock-price-prediction/
-├── src/
-│   ├── eda.py       ← Step 1: EDA and visualization
-│   └── model.py     ← Step 2: ML model training and evaluation
-├── outputs/         ← Charts and processed data saved here
-├── requirements.txt
-└── README.md
-```
+# How to Run
+bashpip install yfinance pandas numpy scikit-learn matplotlib seaborn
 
-## How to Run
-
-### 1. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Run EDA first
-```bash
 cd src
-python eda.py
-```
+python eda.py       # run this first — fetches data and saves charts
+python model.py     # run this second — trains model and shows results
 
-### 3. Run ML Model
-```bash
-python model.py
-```
+# Features Used
+Moving Averages (MA20, MA50)
+RSI — Relative Strength Index
+Daily Return percentage
+Volatility (7-day rolling std)
+Lag features — yesterday and day before closing price
 
-## Dataset
-Data is fetched automatically from Yahoo Finance.
-TCS.NS = TCS listed on NSE (National Stock Exchange India).
-No manual download needed!
+# Biggest surprise: 
+I expected Moving Averages to be the top predictor
+but Lag1_Close (yesterday's price) turned out to be the strongest
+feature. Makes sense — stock prices are heavily correlated with
+recent history.
 
-## Key Learnings
-- Used time-based train/test split (not random) — critical for
-  time series to prevent data leakage
-- RSI and Moving Averages were the most important features
-- Random Forest handles non-linear relationships in stock data well
+# Note on splitting data
+Did not use random train/test split here. Since this is time series data, I kept the order intact — trained on older data, tested on recent data. Using random split would mix future data into training which gives incorrect results.
+
+# Dataset
+Fetched automatically from Yahoo Finance using yfinance.
+TCS.NS = TCS listed on National Stock Exchange India.
+Data comes with timezone info (+05:30) which needed handling.
